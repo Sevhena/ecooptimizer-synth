@@ -1,13 +1,14 @@
 class LongLambdaSmells:
     @staticmethod
     def small_lambda():
-        operation = (
-            lambda x: x**2 + 2 * x + 1
-            if x > 0
-            else (x**3 - 3 * x**2 + 3 * x - 1 if x < 0 else 0)
+        """Lambda with string processing (>100 chars)"""
+        process_text = lambda text: (
+            text.strip().lower().replace(' ', '_') 
+            if len(text) > 3 
+            else text.upper() + '!'
         )
-        result = [operation(i) for i in range(-10, 10)]
-        return result
+        return process_text("  Hello World  ")  # -> "hello_world"
+
 
     @staticmethod
     def medium_lambda():
