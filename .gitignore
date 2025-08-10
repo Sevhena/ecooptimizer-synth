@@ -1,0 +1,7 @@
+code_smells.json
+*egg-info/
+.vscode/
+__pycache__
+logs/
+.python-version
+.codecarbon.config

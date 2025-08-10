@@ -36,3 +36,6 @@ python_functions = "test_*"
 markers = [
     "benchmark: marks tests as benchmark tests (deselect with '-m \"not benchmark\"')",
 ]
+[tool.ruff]
+select = []
+ignore = ["ALL"]
