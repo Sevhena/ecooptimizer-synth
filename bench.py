@@ -1,6 +1,7 @@
 import time
 import importlib
 from typing import Any
+import argparse
 
 
 def run_benchmarks(smell_classes: list[str], iterations: int = 30) -> dict[str, Any]:
@@ -46,6 +47,15 @@ def run_benchmarks(smell_classes: list[str], iterations: int = 30) -> dict[str, 
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run the program for a given number of iterations.")
+    parser.add_argument(
+        "-n", "--iterations",
+        type=int,
+        default=30,
+        help="Number of iterations to run"
+    )
+    args = parser.parse_args()
+
     # Configure which smell classes to benchmark
     SMELL_CLASSES = [
         "eco_smells.long_lambda.LongLambdaSmells",
@@ -56,7 +66,7 @@ if __name__ == "__main__":
         "eco_smells.list_comp_predicate.ListCompPredicateSmells",
     ]
 
-    results = run_benchmarks(SMELL_CLASSES, iterations=30)
+    results = run_benchmarks(SMELL_CLASSES, iterations=args.iterations)
 
     # Print summary
     print("\n📊 Benchmark Summary:")
